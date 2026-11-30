@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CPU-ZONE by Victor Baena | Arquitectura de Computadoras</title>
+  <meta name="description" content="Portal académico y base interactiva de arquitectura de computadoras.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E🖥️%3C/text%3E%3C/svg%3E">
+  <meta property="og:title" content="CPU-ZONE by Victor Baena">
+  <meta property="og:description" content="Portal académico y base interactiva de arquitectura de computadoras.">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<noscript><p style="padding:20px;color:#fff">Esta página necesita JavaScript para funcionar.</p></noscript>
+<header class="topbar">
+  <nav class="nav container">
+    <a class="logo" href="#" onclick="showSection('inicio');return false;">CPU<span>-ZONE</span> by Victor Baena</a>
+    <div class="nav-links">
+      <button data-section="inicio" onclick="showSection('inicio')">Inicio</button>
+      <button data-section="temario" onclick="showSection('temario')">Temario</button>
+      <button data-section="procesadores" onclick="showSection('procesadores')">Procesadores</button>
+      <button data-section="memorias" onclick="showSection('memorias')">Memorias</button>
+      <button data-section="gamas" onclick="showSection('gamas')">Gamas</button>
+      <button data-section="practicas" onclick="showSection('practicas')">Prácticas</button>
+      <button data-section="reportes" onclick="showSection('reportes')">Reportes</button>
+      <button data-section="perfil" onclick="showSection('perfil')">Mi información</button>
+    </div>
+    <button class="mobile-menu" onclick="toggleMobileMenu()" aria-label="Abrir menú" aria-expanded="false">☰</button>
+  </nav>
+</header>
+
+<main>
+  <section id="inicio" class="page-section active-section">
+    <div class="hero container">
+      <div>
+        <span class="eyebrow">ARQUITECTURA DE COMPUTADORAS · PORTAL ACADÉMICO</span>
+        <h1>Tu espacio para aprender, practicar y documentar.</h1>
+        <p class="hero-text">Consulta el temario completo, explora procesadores y memorias, organiza tus prácticas y conserva tus reportes en un solo lugar.</p>
+        <div class="hero-actions">
+          <button class="btn primary" onclick="showSection('temario')">Ver temario</button>
+          <button class="btn secondary" onclick="showSection('procesadores')">Explorar hardware</button>
+        </div>
+      </div>
+      <div class="hero-panel">
+        <div class="profile-mini">
+          <div class="avatar">👤</div>
+          <div><small>Estudiante</small><strong id="heroName">Victor Baena Rodriguez</strong><span id="heroEmail"></span></div>
+        </div>
+        <div class="stats-grid">
+          <div><b id="unitCount">4</b><span>Unidades</span></div>
+          <div><b id="topicCount">0</b><span>Temas</span></div>
+          <div><b id="cpuCount">0</b><span>Procesadores</span></div>
+          <div><b id="memoryCount">0</b><span>Memorias</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container feature-grid">
+      <article class="feature-card" onclick="showSection('temario')"><span>📚</span><h3>Temario completo</h3><p>Unidades 1 a 4 con temas y subtemas.</p></article>
+      <article class="feature-card" onclick="showSection('procesadores')"><span>⚡</span><h3>Procesadores</h3><p>Intel y AMD con fichas y comparador.</p></article>
+      <article class="feature-card" onclick="showSection('memorias')"><span>🧠</span><h3>Memorias</h3><p>Catálogo de módulos y tecnologías.</p></article>
+      <article class="feature-card" onclick="showSection('practicas')"><span>🧪</span><h3>Prácticas</h3><p>Consulta las evidencias de las prácticas.</p></article>
+      <article class="feature-card" onclick="showSection('reportes')"><span>📄</span><h3>Reportes</h3><p>Consulta los reportes y documentos de entrega.</p></article>
+      <article class="feature-card" onclick="showSection('gamas')"><span>📊</span><h3>Gamas</h3><p>Organiza hardware por gama de entrada, media y alta.</p></article>
+    </div>
+  </section>
+
+  <section id="temario" class="page-section">
+    <div class="container">
+      <div class="section-heading"><span class="eyebrow">PLAN DE ESTUDIO</span><h2>Temario de Arquitectura de Computadoras</h2><p>Unidades 1 a 4 con sus temas y subtemas.</p></div>
+      <div id="syllabus" class="syllabus"></div>
+    </div>
+  </section>
+
+  <section id="procesadores" class="page-section">
+    <div class="container">
+      <div class="section-heading"><span class="eyebrow">BASE DE DATOS</span><h2>Procesadores</h2><p>Explora, filtra, consulta fichas individuales y compara dos CPUs.</p></div>
+      <div class="toolbar">
+        <input id="cpuSearch" aria-label="Buscar procesador" class="input" placeholder="🔎 Buscar CPU..." oninput="renderCPUs()">
+        <select id="cpuBrand" aria-label="Filtrar por marca" class="input" onchange="renderCPUs()"><option value="all">Intel + AMD</option><option>Intel</option><option>AMD</option></select>
+        <select id="cpuSort" aria-label="Ordenar procesadores" class="input" onchange="renderCPUs()"><option value="score">Rendimiento general</option><option value="gaming">Gaming</option><option value="work">Productividad</option><option value="cores">Núcleos</option></select>
+        <button class="btn secondary" onclick="openCompare()">⚖ Comparar <span id="compareCount">0</span>/2</button>
+      </div>
+      <div id="cpuGrid" class="catalog-grid"></div>
+    </div>
+  </section>
+
+  <section id="memorias" class="page-section">
+    <div class="container">
+      <div class="section-heading"><span class="eyebrow">BASE DE DATOS</span><h2>Memorias</h2><p>Tecnologías y tipos de memoria, desde la jerarquía (caché, RAM, ROM) hasta los módulos.</p></div>
+      <div class="toolbar">
+        <input id="memorySearch" aria-label="Buscar memoria" class="input" placeholder="🔎 Buscar memoria..." oninput="renderMemories()">
+        <select id="memoryType" aria-label="Filtrar por tipo de memoria" class="input" onchange="renderMemories()"><option value="all">Todos los tipos</option><option>DDR4</option><option>DDR5</option><option>LPDDR5</option><option>SO-DIMM</option><option>Caché</option><option>ROM</option></select>
+      </div>
+      <div id="memoryGrid" class="catalog-grid"></div>
+    </div>
+  </section>
+
+  <section id="gamas" class="page-section">
+    <div class="container">
+      <div class="section-heading"><span class="eyebrow">CLASIFICACIÓN</span><h2>Gamas</h2><p>Una forma rápida de entender las categorías de hardware por nivel de uso y presupuesto.</p></div>
+      <div id="rangeGrid" class="range-grid"></div>
+    </div>
+  </section>
+
+  <section id="practicas" class="page-section">
+    <div class="container">
+      <div class="section-heading"><span class="eyebrow">EVIDENCIAS</span><h2>Prácticas</h2><p>Evidencias de las prácticas realizadas durante el curso.</p></div>
+      <div class="upload-panel">
+        <div id="practiceList" class="file-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="reportes" class="page-section">
+    <div class="container">
+      <div class="section-heading"><span class="eyebrow">DOCUMENTACIÓN</span><h2>Reportes</h2><p>Reportes y documentos de entrega del curso.</p></div>
+      <div class="upload-panel">
+        <div id="reportList" class="file-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="perfil" class="page-section">
+    <div class="container narrow">
+      <div class="section-heading"><span class="eyebrow">DATOS DEL PROYECTO</span><h2>Mi información</h2><p>Datos del estudiante y de la materia.</p></div>
+      <div class="profile-card">
+        <div class="profile-large">👤</div>
+        <div>
+          <h3 id="profileName">Victor Baena Rodriguez</h3>
+          <p id="profileEmail"></p>
+          <p id="profileSchool" class="notice"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="detail" class="overlay-page">
+    <div id="detailContent" class="container"></div>
+  </section>
+  <section id="compare" class="overlay-page">
+    <div id="compareContent" class="container"></div>
+  </section>
+  <section id="memoryDetail" class="overlay-page">
+    <div id="memoryDetailContent" class="container"></div>
+  </section>
+</main>
+
+<footer><div class="container footer-inner"><div><strong>CPU-ZONE</strong><p>Arquitectura de Computadoras</p></div><p id="footerMeta">Proyecto académico</p></div><div class="container"><p style="font-size:13px;margin:14px 0 0">Los enlaces de compra llevan a Mercado Libre. Este sitio solo ofrece información y no vende productos.</p></div></footer>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="script.js"></script>
+</body>
+</html>
